@@ -9,5 +9,27 @@
 </head>
 <body>
     <h1>WELCOME HOME!!!</h1>
+
+    <a href="{% url 'create_page' %}">
+        Create New Note
+    </a>
+
+    <hr>
+
+    {% for note in notes %}
+
+        <p>{{ note.content }}</p>
+        <a href="{% url 'edit_page' note.id %}">
+            Edit
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'delete_page' note.id %}" class="delete-btn">
+            Delete
+        </a>
+
+
+    {% endfor %}
 </body>
 </html>
